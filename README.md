@@ -15,7 +15,7 @@ A hand-built, dependency-free static site (HTML + CSS + a little JS), published 
 | File | What's on it |
 | --- | --- |
 | `index.html` | Portrait, bio, LinkedIn / Email / Scholar / Maps links, a "loss landscape" background (click to race Newton against SGD), interactive figure for the Applied Energy paper (built from its published tables), Stanford "arcade" |
-| `research.html` | Research themes, papers with venue metrics, service, and a "Reviewer 2 mode" switch (red-pen questions on each paper, with responses) |
+| `research.html` | Research themes, papers with venue metrics, service |
 | `resume.html` | The PDF rendered as paper sheets (links stay clickable), download button |
 | `hobbies.html` | Side A: music (bands linking to tracks, guitar photo, live clips). Side B: football (Henry quote, Barça & Messi photos) |
 | `404.html` | "Offside." page that GitHub Pages shows for unknown URLs |
@@ -23,7 +23,7 @@ A hand-built, dependency-free static site (HTML + CSS + a little JS), published 
 ```
 assets/
   css/style.css      design tokens (colours, fonts) at the top, then components
-  js/main.js         theme switch, scroll reveals, Stanford clock, copy-email, video player, Reviewer 2 switch
+  js/main.js         theme switch, scroll reveals, Stanford clock, copy-email, video player
   js/field.js        the homepage background: contour map of a non-convex function; a click races
                      Newton (modified Hessian + line search) against SGD and reports where each lands
   js/paperfig.js     the homepage figure: heatmap, profile, forecast, cross-country and short-term views
@@ -84,8 +84,6 @@ GitHub Pages rebuilds automatically; the live site updates within a minute or tw
   from the PDF automatically.
 - **New paper**: in `research.html`, copy an `<article class="pub">…</article>` block into the right
   group, then update its number (`J2`, `C2`, …) and the group's count.
-- **Reviewer 2 notes**: each paper in `research.html` has an `<aside class="r2">` with the red-pen
-  questions (`r2-q`) and the responses (`r2-a`). Keep each response to what the paper actually shows.
 - **Photos**: drop a new image into `assets/img/` (WebP or JPEG, ~1–2k px wide) and point the
   `<img src>` at it. Keep the `width`/`height` attributes roughly matching the image's shape.
 - **Research figure data**: the numbers live at the top of `assets/js/paperfig.js`, copied from the
