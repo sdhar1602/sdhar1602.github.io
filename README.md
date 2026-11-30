@@ -14,7 +14,7 @@ A hand-built, dependency-free static site (HTML + CSS + a little JS), published 
 
 | File | What's on it |
 | --- | --- |
-| `index.html` | Portrait, bio, LinkedIn / Email / Scholar / Maps links, a "loss landscape" background (click to race Newton against SGD), interactive figure for the Applied Energy paper (built from its published tables), Stanford "arcade", and Watt, a GifyPet, next to the footer call to action |
+| `index.html` | Portrait with Markov (a GifyPet) right under it, bio, LinkedIn / Email / Scholar / Maps links, a "loss landscape" background (click to race Newton against SGD), interactive figure for the Applied Energy paper (built from its published tables), Stanford "arcade" |
 | `research.html` | Papers with venue metrics, service |
 | `resume.html` | The PDF rendered as paper sheets (links stay clickable), download button |
 | `hobbies.html` | Side A: music (bands linking to tracks, guitar photo, live clips). Side B: football (Henry quote, Barça & Messi photos) |
@@ -89,11 +89,11 @@ GitHub Pages rebuilds automatically; the live site updates within a minute or tw
   `<img src>` at it. Keep the `width`/`height` attributes roughly matching the image's shape.
 - **Research figure data**: the numbers live at the top of `assets/js/paperfig.js`, copied from the
   paper's Tables 4, 5, 6 and Appendix B. Edit them there if a revision changes any result.
-- **GifyPet** ([gify.pet](https://gify.pet)): its settings are the URL parameters of the iframe in the
-  footer of `index.html`: `name=Watt`, `gender=n` (none), `element=Earth`, `pet=robot.gif`, `dob`
+- **GifyPet** ([gify.pet](https://gify.pet)): its settings are the URL parameters of the iframe under
+  the portrait in `index.html`: `name=Markov`, `gender=n` (none), `element=Earth`, `pet=robot.gif`, `dob`
   (Unix time, shown as month and year), `tablecolor` and `textcolor`. `map` and `background` point at
   `assets/img/gifypet/map.svg` and `bg.svg` on the live site, so edits to those files show up after a
   push. The widget draws its credit links and the name tag in white, so keep the background dark.
-  Visitors who ask for reduced motion see a "Wake Watt up" button instead of the moving pet.
+  Visitors who ask for reduced motion see a "Wake Markov up" button instead of the moving pet.
 - **Colours and fonts**: everything is driven by the custom properties at the top of
   `assets/css/style.css` (one block for light, one for dark).

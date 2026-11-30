@@ -536,8 +536,7 @@ html:not(.js) .theme-switch { visibility: hidden; }
   padding-block: clamp(28px, 6vw, 88px) clamp(64px, 9vw, 120px);
 }
 .hero-media {
-  position: sticky;
-  top: calc(var(--header-h) + 40px);
+  position: relative;
   width: min(100%, 440px);
   justify-self: center;
   isolation: isolate;
@@ -571,7 +570,7 @@ html:not(.js) .theme-switch { visibility: hidden; }
 /* A topographic map of a non-convex objective sits behind the hero; clicks
    drop a start point for a Newton vs SGD race (assets/js/field.js). */
 .hero-wrap { position: relative; isolation: isolate; cursor: crosshair; }
-.hero-wrap :is(p, h1, .connect, .portrait, .field-note) { cursor: auto; }
+.hero-wrap :is(p, h1, .connect, .portrait, .field-note, .pet) { cursor: auto; }
 .field {
   position: absolute;
   inset: calc(var(--header-h) * -1) 0 0;
@@ -639,6 +638,63 @@ html:not(.js) .theme-switch { visibility: hidden; }
 }
 .field-run:hover { text-decoration-thickness: 2px; }
 html:not(.js) .field, html:not(.js) .field-note { display: none; }
+
+/* ------------------------------------------ Hero pet (GifyPet, gify.pet) -- */
+/* A fixed 314 x 321 iframe right under the portrait. Its colours come from the
+   URL and always use the dark palette, because the widget draws its credit
+   links and the pet's name tag in white. The margins centre it on the portrait
+   column, and let it overhang a little where the column is narrower (tablets,
+   phones). */
+.pet { width: 314px; margin: 30px calc((100% - 314px) / 2) 0; }
+.pet-screen {
+  position: relative;
+  width: 314px;
+  height: 321px;
+  border-radius: 14px;
+  background: #1D1B18;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 22px 44px -28px rgba(28, 25, 21, .55);
+  overflow: hidden;
+}
+/* color-scheme matches the widget's own (light) document, so dark mode doesn't
+   paint an opaque white canvas behind it while it loads */
+.pet-frame { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+.pet-frame[hidden] { display: none; }
+.pet-wake {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 9px 16px;
+  border: 1px dashed #EF7C70;
+  border-radius: 999px;
+  background: #12110F;
+  color: #EFE9DE;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pet-wake:hover { border-style: solid; }
+.pet-wake[hidden] { display: none; }
+.pet-cap {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  line-height: 1.55;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.pet-title {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+@media (max-width: 353px) { .pet { zoom: .88; } }
 
 /* --------------------------------------------------------------- Section -- */
 .section { padding-block: clamp(56px, 9vw, 120px); }
@@ -766,73 +822,6 @@ html:not(.js) .field, html:not(.js) .field-note { display: none; }
 }
 .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
 .copy-btn.is-copied { color: var(--ok); border-color: currentColor; }
-
-/* GifyPet (homepage footer). The widget is a fixed 314 x 321 iframe served by
-   gify.pet; its colours come from the URL and always use the dark palette,
-   because the widget draws its credit links and the pet's name tag in white. */
-.pet { width: 314px; max-width: 100%; margin: 4px 0 0; }
-.pet-screen {
-  position: relative;
-  width: 314px;
-  height: 321px;
-  border-radius: 14px;
-  background: #1D1B18;
-  box-shadow: 0 0 0 1px var(--line-strong), 0 22px 44px -28px rgba(28, 25, 21, .55);
-  overflow: hidden;
-}
-/* color-scheme matches the widget's own (light) document, so dark mode doesn't
-   paint an opaque white canvas behind it while it loads */
-.pet-frame { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
-.pet-frame[hidden] { display: none; }
-.pet-wake {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: fit-content;
-  height: fit-content;
-  padding: 9px 16px;
-  border: 1px dashed #EF7C70;
-  border-radius: 999px;
-  background: #12110F;
-  color: #EFE9DE;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.pet-wake:hover { border-style: solid; }
-.pet-wake[hidden] { display: none; }
-.pet-cap {
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  line-height: 1.55;
-  letter-spacing: .02em;
-  color: var(--muted);
-}
-.pet-title {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-@media (min-width: 1080px) {
-  /* Pet to the right of the call to action; the empty 1fr rows keep the text
-     vertically centred against the taller pet. */
-  .footer-cta--pet {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 1fr auto auto auto 1fr;
-    column-gap: clamp(40px, 5vw, 80px);
-  }
-  .footer-cta--pet > .eyebrow { grid-row: 2; }
-  .footer-cta--pet > .footer-big { grid-row: 3; }
-  .footer-cta--pet > .footer-email { grid-row: 4; }
-  .footer-cta--pet > .pet { grid-column: 2; grid-row: 1 / -1; margin: 0; }
-}
-@media (max-width: 353px) { .pet { zoom: .88; } }
 
 .footer-grid {
   display: grid;
@@ -1911,7 +1900,7 @@ html:not(.js) .field, html:not(.js) .field-note { display: none; }
 
 /* ----------------------------------------------------------------- Print -- */
 @media print {
-  .site-header, .site-nav, .theme-switch, .footer-cta, .marquee, .video-play, .field, .field-note { display: none !important; }
+  .site-header, .site-nav, .theme-switch, .footer-cta, .marquee, .video-play, .field, .field-note, .pet { display: none !important; }
   body::before { display: none; }
   .js .reveal, .js .reveal-arch { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }

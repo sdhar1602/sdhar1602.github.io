@@ -481,7 +481,7 @@
 
   hero.addEventListener('click', (e) => {
     if (!built || e.button !== 0) return;
-    if (e.target.closest('a, button, input, select, textarea, label, summary, video, .portrait, [data-field-note]')) return;
+    if (e.target.closest('a, button, input, select, textarea, label, summary, video, .portrait, .pet, [data-field-note]')) return;
     const sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed && String(sel).trim()) return; // the visitor was selecting text
     const r = wrap.getBoundingClientRect();
