@@ -767,6 +767,73 @@ html:not(.js) .field, html:not(.js) .field-note { display: none; }
 .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
 .copy-btn.is-copied { color: var(--ok); border-color: currentColor; }
 
+/* GifyPet (homepage footer). The widget is a fixed 314 x 321 iframe served by
+   gify.pet; its colours come from the URL and always use the dark palette,
+   because the widget draws its credit links and the pet's name tag in white. */
+.pet { width: 314px; max-width: 100%; margin: 4px 0 0; }
+.pet-screen {
+  position: relative;
+  width: 314px;
+  height: 321px;
+  border-radius: 14px;
+  background: #1D1B18;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 22px 44px -28px rgba(28, 25, 21, .55);
+  overflow: hidden;
+}
+/* color-scheme matches the widget's own (light) document, so dark mode doesn't
+   paint an opaque white canvas behind it while it loads */
+.pet-frame { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
+.pet-frame[hidden] { display: none; }
+.pet-wake {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 9px 16px;
+  border: 1px dashed #EF7C70;
+  border-radius: 999px;
+  background: #12110F;
+  color: #EFE9DE;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pet-wake:hover { border-style: solid; }
+.pet-wake[hidden] { display: none; }
+.pet-cap {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  line-height: 1.55;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.pet-title {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+@media (min-width: 1080px) {
+  /* Pet to the right of the call to action; the empty 1fr rows keep the text
+     vertically centred against the taller pet. */
+  .footer-cta--pet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+  .footer-cta--pet > .eyebrow { grid-row: 2; }
+  .footer-cta--pet > .footer-big { grid-row: 3; }
+  .footer-cta--pet > .footer-email { grid-row: 4; }
+  .footer-cta--pet > .pet { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+}
+@media (max-width: 353px) { .pet { zoom: .88; } }
+
 .footer-grid {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

@@ -162,6 +162,24 @@
     video.addEventListener('ended', () => card.classList.remove('is-playing'));
   });
 
+  /* -------------------------------------------------------------- Pet -- */
+  // The GifyPet wanders around forever and can't be paused from out here, so
+  // visitors who ask for reduced motion get a button that wakes it on request.
+  const pet = document.querySelector('[data-pet]');
+  const wake = document.querySelector('[data-pet-wake]');
+  if (pet && wake && reduceMotion.matches) {
+    const src = pet.getAttribute('src');
+    pet.removeAttribute('src');
+    pet.hidden = true;
+    wake.hidden = false;
+    wake.addEventListener('click', () => {
+      pet.hidden = false;
+      pet.setAttribute('src', src);
+      wake.hidden = true;
+      pet.focus();
+    });
+  }
+
   /* ------------------------------------------------------------- Year -- */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();
