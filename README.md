@@ -17,7 +17,7 @@ A hand-built, dependency-free static site (HTML + CSS + a little JS), published 
 | `index.html` | Portrait, bio, LinkedIn / Email / Scholar / Maps links, a "loss landscape" background (click to race Newton against SGD), interactive figure for the Applied Energy paper (built from its published tables), Stanford "arcade" |
 | `research.html` | Papers with venue metrics, service |
 | `resume.html` | The PDF rendered as paper sheets (links stay clickable), download button |
-| `hobbies.html` | Side A: music (bands linking to tracks, guitar photo, live clips). Side B: football (Henry quote, Barça & Messi photos) |
+| `hobbies.html` | Music (band names linking to tracks, guitar photo, two live clips) and football (Henry quote, one photo), laid out like the research page |
 | `404.html` | "Offside." page that GitHub Pages shows for unknown URLs |
 
 ```
